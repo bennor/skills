@@ -1,0 +1,17 @@
+{
+  "name": "rebuild-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node scripts/capture.mjs",
+    "compare": "node scripts/compare.mjs",
+    "init": "node scripts/init.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:dependencies": "node scripts/check-dependencies.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.58.2",
+    "pngjs": "^7.0.0"
+  }
+}

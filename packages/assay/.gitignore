@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.assay-cache/
+out/
+*.log
+.DS_Store

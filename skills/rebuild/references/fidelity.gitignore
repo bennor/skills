@@ -1,0 +1,4 @@
+# BEGIN rebuild generated artifacts
+# All fidelity run data stays here, including config, recipes, fixtures and reports.
+/.fidelity/
+# END rebuild generated artifacts

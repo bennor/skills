@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "rebuild-custom-workflow-dependencies",
+  "description": "Local workflow contract, not a skills CLI dependency or auto-install standard. Install dependencies with the skills CLI; load their instructions separately from checking presence.",
+  "skills": [
+    {
+      "name": "vercel-react-best-practices",
+      "source": "vercel-labs/agent-skills",
+      "canonicalUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+      "installCommand": "pnpx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --global --yes",
+      "whenToLoad": [
+        "Before implementing or reviewing React/Next.js components, data flow or performance",
+        "Before the framework review gate and candidate freeze; read SKILL.md and the applicable rules in full"
+      ],
+      "preflight": "required"
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "source": "vercel-labs/agent-skills",
+      "canonicalUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
+      "installCommand": "pnpx skills add vercel-labs/agent-skills --skill vercel-composition-patterns --global --yes",
+      "whenToLoad": [
+        "Before React component architecture or logical component-family review",
+        "Before the framework review gate and candidate freeze; read SKILL.md and applicable rules, respecting the installed React version"
+      ],
+      "preflight": "required"
+    },
+    {
+      "name": "next-cache-components-optimizer",
+      "source": "vercel/next.js",
+      "canonicalUrl": "https://github.com/vercel/next.js/tree/canary/skills/next-cache-components-optimizer",
+      "installCommand": "pnpx skills add vercel/next.js --skill next-cache-components-optimizer --global --yes",
+      "whenToLoad": [
+        "Only for a real instant-shell/navigation goal or review of already adopted Cache Components",
+        "Read SKILL.md to check prerequisites; execute its optimization loop only with a compatible version, existing adoption and an agreed instant UI contract",
+        "Do not upgrade, adopt caching, add Suspense/loading UI or change SSR contracts just to satisfy a dependency check"
+      ],
+      "preflight": "cache-review"
+    },
+    {
+      "name": "assay",
+      "source": "bennor/skills",
+      "canonicalUrl": "https://github.com/bennor/skills/tree/main/skills/assay",
+      "installCommand": "pnpx skills add bennor/skills --skill assay --global --yes",
+      "whenToLoad": [
+        "Before content-model discovery or source extraction; read the complete Assay skill and required references",
+        "Keep extraction config, recipes, research, snapshots, fixtures, reports and provenance exclusively in the project .assay directory; export only final runtime content/assets to the app"
+      ],
+      "preflight": "required"
+    }
+  ],
+  "frameworkDocumentation": {
+    "source": "vercel/next.js",
+    "canonicalUrl": "https://github.com/vercel/next.js/tree/canary/docs",
+    "authority": "The app's resolved next package version and its next/dist/docs directory, not canary documentation or a standalone best-practices skill",
+    "installCommand": null,
+    "whenToLoad": [
+      "Resolve next from the actual application package before version-sensitive implementation and before freeze",
+      "Read the installed guides for images, Server/Client boundaries, project/file conventions and caching for the detected router/configuration",
+      "If bundled docs are absent, use official documentation matching that release and record the fallback and limits; never substitute a deprecated standalone Next best-practices fork"
+    ]
+  }
+}

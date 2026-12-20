@@ -1,0 +1,13 @@
+{
+  "name": "bennor-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:assay": "pnpm --dir packages/assay build",
+    "typecheck:assay": "pnpm --dir packages/assay typecheck",
+    "test:assay": "pnpm --dir packages/assay test",
+    "test:assay-skill": "node --test skills/assay/storage-policy.test.mjs",
+    "test:rebuild": "pnpm --dir skills/rebuild test",
+    "test": "pnpm test:assay-skill && pnpm test:rebuild && pnpm typecheck:assay && pnpm test:assay"
+  }
+}

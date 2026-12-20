@@ -1,0 +1,45 @@
+{
+  "liveBaseUrl": "https://example.com",
+  "localBaseUrl": "http://localhost:3000",
+  "routes": ["/"],
+  "viewports": [
+    { "name": "mobile", "width": 390, "height": 844 },
+    { "name": "tablet-portrait", "width": 768, "height": 1024 },
+    { "name": "tablet-landscape", "width": 1024, "height": 768 },
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "wide", "width": 1920, "height": 1080 }
+  ],
+  "outputDir": ".",
+  "settleMs": 500,
+  "readiness": { "images": "paintable", "timeoutMs": 8000 },
+  "baselineIntegrity": {
+    "minimumNodes": 5,
+    "minimumNodeRatio": 0.5,
+    "maximumNodeRatio": 2
+  },
+  "profiles": {
+    "structural": { "positionPx": 30, "sizePercent": 15, "fontPx": 2, "pixelPercent": 8 },
+    "refinement": { "positionPx": 10, "sizePercent": 5, "fontPx": 1, "pixelPercent": 3 },
+    "final": { "positionPx": 4, "sizePercent": 2, "fontPx": 1, "pixelPercent": 1 }
+  },
+  "ignore": [
+    { "type": "selector", "value": "iframe[src*='google.com/recaptcha/']" },
+    { "type": "text", "tag": "label", "value": "CAPTCHA" }
+  ],
+  "behavior": {
+    "autoDiscover": true,
+    "maxControlsPerRoute": 30,
+    "denyText": ["delete", "remove", "purchase", "checkout", "pay", "place order", "unsubscribe"],
+    "scenarios": {
+      "/": [
+        {
+          "name": "open navigation",
+          "steps": [
+            { "action": "click", "selector": "button[aria-label='Menu']" },
+            { "assert": "visible", "selector": "nav" }
+          ]
+        }
+      ]
+    }
+  }
+}
